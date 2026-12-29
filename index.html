@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SKMT Analytics</title><link rel="icon" href="logo.png"><link rel="stylesheet" href="style.css"></head>
+<body>
+<aside id="sidebar">
+  <a class="brand" href="#overview"><img src="logo.png" alt="SKMT Analytics logo"><span><b>SKMT <em>Analytics</em></b><small>Smarter Insights. Better Decisions.</small></span></a>
+  <nav id="nav" aria-label="Main"></nav>
+  <button id="collapse" class="ghost"><i data-lucide="panel-left-close"></i><span>Collapse</span></button>
+</aside>
+<div id="shade"></div>
+<div class="page">
+  <header>
+    <button id="menu" class="icon" aria-label="Open menu"><i data-lucide="menu"></i></button>
+    <label class="search"><i data-lucide="search"></i><input id="search" type="search" placeholder="Search transactions, products, customers..."></label>
+    <select id="range" aria-label="Date range"><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="180">Last 6 months</option><option value="365" selected>Last 12 months</option></select>
+    <details class="drop"><summary class="icon" aria-label="Notifications"><i data-lucide="bell"></i><em id="dot"></em></summary><div id="notes"></div></details>
+    <button id="theme" class="icon" aria-label="Switch theme"></button>
+    <details class="drop"><summary class="user"><span class="avatar">VM</span><span class="name">Varla Mukesh</span></summary>
+      <div><a href="#settings">Settings</a><a href="#reports">Reports</a><button id="signReset" class="ghost">Reset preferences</button></div></details>
+  </header>
+  <main>
+    <div class="intro"><div><h1>Welcome back!</h1><p class="muted">Here's what's happening with your business today.</p><p class="sample">Sample data for demonstration · <span id="period"></span></p></div>
+      <div class="controls">
+        <select id="category" aria-label="Product category"><option value="">All products</option></select>
+        <select id="segment" aria-label="Customer status"><option value="">All customers</option><option>VIP</option><option>Active</option><option>New</option></select>
+        <button id="refresh"><i data-lucide="refresh-cw"></i>Refresh</button>
+        <button id="export" class="primary"><i data-lucide="download"></i>Export report</button>
+      </div></div>
+
+    <section id="kpis" data-views="overview revenue orders customers"></section>
+
+    <div class="grid">
+      <section class="card wide" data-views="overview sales revenue"><h2>Revenue overview</h2><div class="chart tall"><canvas id="revenue" aria-label="Revenue by month, current and previous period"></canvas></div></section>
+      <section class="card" data-views="overview revenue products"><h2>Sales by product</h2><div class="chart donut"><canvas id="products" aria-label="Sales by category"></canvas><div class="centre"><b id="donutTotal"></b><small>Total sales</small></div></div><ul id="legend"></ul></section>
+      <section class="card half" data-views="overview customers marketing"><h2>Customer acquisition funnel</h2><div id="funnel"></div></section>
+      <section class="card half" data-views="overview sales marketing"><h2>Sales channel performance</h2><div class="chart"><canvas id="channels" aria-label="Sales by channel"></canvas></div></section>
+      <section class="card full" data-views="overview sales revenue"><h2>Monthly sales performance</h2><div class="pair"><div><p class="muted">Revenue (₹)</p><div class="chart"><canvas id="monthRevenue"></canvas></div></div><div><p class="muted">Orders</p><div class="chart"><canvas id="monthOrders"></canvas></div></div></div></section>
+      <section class="card full" data-views="overview orders"><div class="head"><h2>Recent transactions</h2><button data-csv="transactions">CSV</button></div><div id="transactions"></div></section>
+      <section class="card half" data-views="overview products"><div class="head"><h2>Top-selling products</h2><button data-csv="top">CSV</button></div><div id="top"></div></section>
+      <section class="card half" data-views="overview customers"><div class="head"><h2>Top customers</h2><button data-csv="customers">CSV</button></div><div id="customers"></div></section>
+      <section class="card full" data-views="reports"><h2>Reports</h2><p class="muted">Reports use the date range and filters selected above.</p>
+        <div class="controls"><button id="reportCsv" class="primary">Download summary (CSV)</button><button id="print">Print or save as PDF</button></div><div id="summary"></div></section>
+      <section class="card full" data-views="settings"><h2>Settings</h2>
+        <label class="setting">Theme <select id="themeSelect"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+        <label class="setting">Rows per table page <select id="rows"><option>5</option><option>8</option><option>15</option></select></label>
+        <button id="reset">Reset preferences</button></section>
+    </div>
+  </main>
+</div>
+<dialog id="detail"><h2>Transaction details</h2><dl id="detailList"></dl><form method="dialog"><button class="primary">Close</button></form></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.400.0/dist/umd/lucide.min.js"></script>
+<script src="script.js"></script>
+</body></html>
